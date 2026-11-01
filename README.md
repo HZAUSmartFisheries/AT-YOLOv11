@@ -20,9 +20,9 @@ BC-TurbiNet is the underwater fish detection dataset used by this project. It co
 
 | Directory | Condition | Train | Validation | Test |
 | --- | --- | ---: | ---: | ---: |
-| `expqingxi` | Clear | 1,200 | 200 | 200 |
-| `expzhonghun` | Moderate turbidity | 1,200 | 200 | 200 |
-| `expyz` | Severe turbidity | 1,200 | 200 | 200 |
+| `expqingxi` | Clear | 600 | 200 | 200 |
+| `expzhonghun` | Moderate turbidity | 400 | 200 | 200 |
+| `expyz` | Severe turbidity | 200 | 200 | 200 |
 
 Download `expqingxi.tar.gz`, `expzhonghun.tar.gz`, and `expyz.tar.gz` from the [`bc-turbinet-v1.0` release](https://github.com/liuxiaodada/AT-YOLO11/releases/tag/bc-turbinet-v1.0), then extract them into `datasets/`:
 

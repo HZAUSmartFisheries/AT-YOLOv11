@@ -59,7 +59,7 @@ class TABlock(nn.Module):
     """Residual channel attention block with optional turbidity conditioning."""
 
     def __init__(
-        self, c1, reduction=16, tau_low=0.45, tau_high=0.75, max_delta=0.10, condition_on_t=True, mode="two_stage"
+        self, c1, reduction=16, tau_low=0.50, tau_high=0.80, max_delta=0.20, condition_on_t=True, mode="two_stage"
     ):
         super().__init__()
         if mode not in {"direct", "single_stage", "two_stage"}:

@@ -1,3 +1,5 @@
+# Shared 1,200-image training set: 600 clear + 400 moderate + 200 severe.
+# All three dataset directories contain the same training images; load one copy only.
 train: datasets/expyz/images/train
 val:
   - datasets/expqingxi/images/val

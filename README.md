@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-AT-YOLOv11 is an underwater fish detector designed for clear, moderate-turbidity, and severe-turbidity conditions. This repository contains the final model implementation, model and dataset configurations, turbidity calibration, and the reproducible training entry point.
+AT-YOLO11 is an underwater fish detector designed for clear, moderate-turbidity, and severe-turbidity conditions. This repository contains the final model implementation, model and dataset configurations, and the training entry point.
 
 ## Method
 
@@ -16,13 +16,24 @@ The default configuration is [`ultralytics/cfg/models/11/yolo11-TurbidityHead-De
 
 ## BC-TurbiNet Dataset
 
-BC-TurbiNet is the underwater fish detection dataset used by this project. It contains three YOLO-format subsets with one class, `fish`:
+BC-TurbiNet is the underwater fish detection dataset used by this project, in YOLO format with one class, `fish`.
 
-| Directory | Condition | Train | Validation | Test |
-| --- | --- | ---: | ---: | ---: |
-| `expqingxi` | Clear | 600 | 200 | 200 |
-| `expzhonghun` | Moderate turbidity | 400 | 200 | 200 |
-| `expyz` | Severe turbidity | 200 | 200 | 200 |
+All three directories contain the **same shared training set of 1,200 images**: 600 clear, 400 moderately turbid, and 200 severely turbid images. There are 1,200 unique training images in total. Directory names identify the conditions of their validation and test splits; they do not indicate a condition-specific training set.
+
+The shared training-set composition is:
+
+| Training condition | Images |
+| --- | ---: |
+| Clear | 600 |
+| Moderate turbidity | 400 |
+| Severe turbidity | 200 |
+| Total | 1,200 |
+
+| Directory | Training set | Validation condition and count | Test condition and count |
+| --- | --- | --- | --- |
+| `expqingxi` | Same shared mixed set, 1,200 images | Clear, 200 | Clear, 200 |
+| `expzhonghun` | Same shared mixed set, 1,200 images | Moderate turbidity, 200 | Moderate turbidity, 200 |
+| `expyz` | Same shared mixed set, 1,200 images | Severe turbidity, 200 | Severe turbidity, 200 |
 
 Download `expqingxi.tar.gz`, `expzhonghun.tar.gz`, and `expyz.tar.gz` from the [`bc-turbinet-v1.0` release](https://github.com/liuxiaodada/AT-YOLO11/releases/tag/bc-turbinet-v1.0), then extract them into `datasets/`:
 
@@ -62,12 +73,6 @@ pip install -e .
 
 ## Training and evaluation
 
-The included `turbidity_pseudo_calibration.json` was calculated from the released training split. Recalculate it after replacing or changing the training set:
-
-```bash
-python tools/calibrate_turbidity_pseudo.py
-```
-
 Run one seed as a quick check:
 
 ```bash
@@ -80,7 +85,7 @@ Run the default five-seed experiment:
 python tools/run_at_yolov11_seeds.py --seeds 0 1 2 3 4 --epochs 150 --batch 32 --imgsz 640 --device 0
 ```
 
-The script trains with `expyz/images/train`, validates across all three turbidity levels, and evaluates each held-out test set. Outputs are written under `runs/detect/at_yolov11_seed_experiments/`.
+The script loads one copy of the shared mixed training set from `expyz/images/train` (600 clear, 400 moderate, and 200 severe images), without combining duplicate training copies from the three directories. It validates jointly on all three validation splits (600 images total) and evaluates each held-out test split separately (200 images each). Outputs are written under `runs/detect/at_yolov11_seed_experiments/`.
 
 ## Project files
 
@@ -91,7 +96,6 @@ The script trains with `expyz/images/train`, validates across all three turbidit
 - `ultralytics/utils/loss.py`: AT-YOLO11 training loss integration.
 - `ultralytics/cfg/models/11/yolo11-TurbidityHead-Deep-TABlock-P4.yaml`: final model architecture.
 - `tools/run_at_yolov11_seeds.py`: repeatable multi-seed training and three-condition evaluation.
-- `tools/calibrate_turbidity_pseudo.py`: training-set pseudo-turbidity calibration.
 
 ## License
 

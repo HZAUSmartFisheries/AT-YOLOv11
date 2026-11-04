@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-AT-YOLO11 是面向清晰、中度浑浊和严重浑浊水下环境的鱼类目标检测模型。本仓库包含最终模型实现、模型和数据集配置、浑浊度标定文件，以及可复现的训练入口。
+AT-YOLO11 是面向清晰、中度浑浊和严重浑浊水下环境的鱼类目标检测模型。本仓库包含最终模型实现、模型和数据集配置，以及训练入口。
 
 ## 方法
 
@@ -16,13 +16,24 @@ AT-YOLO11 是面向清晰、中度浑浊和严重浑浊水下环境的鱼类目�
 
 ## BC-TurbiNet 数据集
 
-BC-TurbiNet 是本项目使用的水下鱼类检测数据集，采用 YOLO 格式，类别为 `fish`：
+BC-TurbiNet 是本项目使用的水下鱼类检测数据集，采用 YOLO 格式，类别为 `fish`（鱼类）。
 
-| 目录 | 水体条件 | 训练集 | 验证集 | 测试集 |
-| --- | --- | ---: | ---: | ---: |
-| `expqingxi` | 清晰 | 1,200 | 200 | 200 |
-| `expzhonghun` | 中度浑浊 | 1,200 | 200 | 200 |
-| `expyz` | 严重浑浊 | 1,200 | 200 | 200 |
+三个目录中的训练集内容相同，均为同一份 **1,200 张混合训练图片**：清晰 600 张、中等浑浊 400 张、严重浑浊 200 张。训练图片总数按去重后计算为 1,200 张；目录名表示各自验证集和测试集的水体条件，不表示训练集只包含该水体条件。
+
+共享训练集的构成如下：
+
+| 训练图片的水体条件 | 图片数量 |
+| --- | ---: |
+| 清晰 | 600 |
+| 中等浑浊 | 400 |
+| 严重浑浊 | 200 |
+| 合计 | 1,200 |
+
+| 目录 | 训练集 | 验证集条件及数量 | 测试集条件及数量 |
+| --- | --- | --- | --- |
+| `expqingxi` | 同一份混合训练集，1,200 张 | 清晰，200 张 | 清晰，200 张 |
+| `expzhonghun` | 同一份混合训练集，1,200 张 | 中等浑浊，200 张 | 中等浑浊，200 张 |
+| `expyz` | 同一份混合训练集，1,200 张 | 严重浑浊，200 张 | 严重浑浊，200 张 |
 
 从 [`bc-turbinet-v1.0` Release](https://github.com/liuxiaodada/AT-YOLO11/releases/tag/bc-turbinet-v1.0) 下载 `expqingxi.tar.gz`、`expzhonghun.tar.gz` 和 `expyz.tar.gz`，然后解压到 `datasets/`：
 
@@ -62,12 +73,6 @@ pip install -e .
 
 ## 训练与测试
 
-仓库中的 `turbidity_pseudo_calibration.json` 根据发布的训练集计算。如果替换或修改训练数据，需要重新标定：
-
-```bash
-python tools/calibrate_turbidity_pseudo.py
-```
-
 先运行单个随机种子进行检查：
 
 ```bash
@@ -80,7 +85,7 @@ python tools/run_at_yolov11_seeds.py --seeds 0 --epochs 150 --batch 32 --imgsz 6
 python tools/run_at_yolov11_seeds.py --seeds 0 1 2 3 4 --epochs 150 --batch 32 --imgsz 640 --device 0
 ```
 
-该脚本使用 `expyz/images/train` 训练，在三个浑浊度验证集上验证，并分别评估三个独立测试集。结果保存在 `runs/detect/at_yolov11_seed_experiments/`。
+该脚本仅加载 `expyz/images/train` 中的一份共享混合训练集（清晰 600 张、中等浑浊 400 张、严重浑浊 200 张），不重复合并三个目录的相同训练集。在三个浑浊度验证集上联合验证（共 600 张），并分别评估三个独立测试集（每个 200 张）。结果保存在 `runs/detect/at_yolov11_seed_experiments/`。
 
 ## 主要文件
 
@@ -91,7 +96,6 @@ python tools/run_at_yolov11_seeds.py --seeds 0 1 2 3 4 --epochs 150 --batch 32 -
 - `ultralytics/utils/loss.py`：AT-YOLO11 训练损失集成。
 - `ultralytics/cfg/models/11/yolo11-TurbidityHead-Deep-TABlock-P4.yaml`：最终模型结构。
 - `tools/run_at_yolov11_seeds.py`：多随机种子训练及三种水体条件测试。
-- `tools/calibrate_turbidity_pseudo.py`：基于训练集的伪浑浊度校准。
 
 ## 许可协议
 

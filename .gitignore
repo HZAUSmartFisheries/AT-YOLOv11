@@ -211,5 +211,17 @@ results.csv
 *.tar.gz
 =4.6.0
 
-# Keep the small YOLO11 initialization checkpoint used by the training script.
-!/yolo11n.pt
+
+# Private experiment artifacts and calibration statistics
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.pkl
+*.pickle
+*.csv
+*.npy
+/results/
+/logs/
+/outputs/
+/turbidity_pseudo_calibration.json

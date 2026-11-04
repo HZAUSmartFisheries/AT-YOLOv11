@@ -64,8 +64,8 @@ datasets/
 Python 3.8 or later is required.
 
 ```bash
-git clone https://github.com/liuxiaodada/AT-YOLO11.git
-cd AT-YOLO11
+git clone https://github.com/HZAUSmartFisheries/AT-YOLOv11.git
+cd AT-YOLOv11
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .

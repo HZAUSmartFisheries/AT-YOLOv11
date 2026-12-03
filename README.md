@@ -72,19 +72,6 @@ pip install -e .
 ```
 
 ## Training and evaluation
-
-Run one seed as a quick check:
-
-```bash
-python tools/run_at_yolov11_seeds.py --seeds 0 --epochs 150 --batch 32 --imgsz 640 --device 0
-```
-
-Run the default five-seed experiment:
-
-```bash
-python tools/run_at_yolov11_seeds.py --seeds 0 1 2 3 4 --epochs 150 --batch 32 --imgsz 640 --device 0
-```
-
 The script loads one copy of the shared mixed training set from `expyz/images/train` (600 clear, 400 moderate, and 200 severe images), without combining duplicate training copies from the three directories. It validates jointly on all three validation splits (600 images total) and evaluates each held-out test split separately (200 images each). Outputs are written under `runs/detect/at_yolov11_seed_experiments/`.
 
 ## Project files
